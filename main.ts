@@ -1,15 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-// One-Star Earth: An Alien's Verdict.
-// The entry is a single fixed text: a one-star review of planet Earth
-// filed by a disappointed alien tourist. It is written out exactly as
-// composed below — no randomness, no network, no clock — so every run
-// produces byte-identical output.
+// One-star review of planet Earth by a disappointed alien tourist.
+// Two sentences, deadpan, one specific grievance (minibar water),
+// closed with a verdict a real review site would publish.
+// Edit 2: single grievance sharpened — the staff normalising it
+// is the alien-voice beat; checkout line dropped to keep one complaint.
 const ENTRY =
-  "The complimentary swimming pool covers most of the planet, tastes of salt, and contains sharks. " +
-  "One star; the shallow end is on another continent.";
+  "The minibar charges for water, which falls from the sky here for free, and nobody on staff finds this strange. One star; would not rebook.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", ENTRY, "utf8");
